@@ -41,3 +41,5 @@ Prefer managed Cloudflare primitives with bounded workloads. Free-tier limits an
 ## AI provider boundary
 
 `AIProvider` will expose structured operations independent of Gemini. Prompts are versioned files. The Gemini adapter owns authentication, structured response configuration, timeout/retry classification, and usage metadata. No provider response is persisted as trusted data before Pydantic/schema validation and application-level evidence checks.
+
+Phase 3 uses a short-lived process-local cache while D1 is not yet available. It is an optimization only, not durable storage or an authorization boundary; persistent user-scoped caching will move to D1 after authentication and ownership controls are implemented.

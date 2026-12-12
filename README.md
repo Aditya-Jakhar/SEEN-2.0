@@ -4,7 +4,7 @@ SEEN is a conversation-intelligence product for exported WhatsApp text chats. It
 
 ## Development status
 
-Phase 2 is implemented. The current build includes the secure app shell, real WhatsApp `.txt` parsing, deterministic analytics, guarded ingestion, permission confirmation, security headers, environment placeholder, and automated build/type/test checks. Gemini analysis and persistent storage are not yet implemented.
+Phase 3 is implemented. The current build includes the secure app shell, real WhatsApp `.txt` parsing, deterministic analytics, guarded ingestion, a server-only Gemini REST provider, structured output validation, chunking, evidence checks, and automated build/type/test checks. Persistent storage and the user-facing report modules are not yet implemented.
 
 ## Stack
 

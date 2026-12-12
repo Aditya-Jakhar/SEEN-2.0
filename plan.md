@@ -2,7 +2,7 @@
 
 SEEN means **Summarising Everything Everyone Neglected**. It turns exported WhatsApp text conversations into evidence-backed, English-only conversation intelligence and entertaining fictional-universe reports.
 
-## Current phase: Phase 2 — WhatsApp ingestion and deterministic analytics
+## Current phase: Phase 3 — Gemini provider and analysis pipeline
 
 ### Phase 0 objectives (completed)
 
@@ -28,6 +28,15 @@ SEEN means **Summarising Everything Everyone Neglected**. It turns exported What
 - Deterministic analytics calculate participant counts, calendar activity, hours, emojis, attachments, and deleted messages.
 - Guarded `/api/ingest` requires permission confirmation, validates `.txt` input and size, and returns summaries without returning raw messages.
 - Parser and analytics tests cover valid, multiline, system-event, deterministic-ID, emoji, attachment, and malformed input cases.
+
+### Phase 3 progress
+
+- Added a server-only Gemini REST provider using the `x-goog-api-key` header and structured JSON response configuration.
+- Added versioned conversation-intelligence prompt with explicit prompt-injection boundaries and English-only output rules.
+- Added Zod schemas for structured AI output and independent evidence-ID validation.
+- Added bounded chunking with context overlap, retry/backoff, timeout handling, rate-limit/upstream error classification, and usage tracking.
+- Added guarded `/api/analyze` endpoint; it returns explicit configuration/upstream/schema errors and never fabricates results.
+- Added short-lived process-local analysis caching keyed by prompt version, model, and message content; durable user-scoped caching remains a later D1 task.
 
 ### Repository findings
 
