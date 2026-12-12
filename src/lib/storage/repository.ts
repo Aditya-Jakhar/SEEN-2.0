@@ -4,6 +4,7 @@ import type { D1DatabaseLike, R2BucketLike } from "./types";
 import type { ParsedConversation } from "@/lib/whatsapp/types";
 
 const SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+const localConversations = new Map<string, Set<string>>();
 
 function isoNow(): string { return new Date().toISOString(); }
 
@@ -26,7 +27,15 @@ export interface StoredConversation {
 
 export async function storeConversation(sessionId: string, rawText: string, parsed: ParsedConversation): Promise<StoredConversation> {
   const { DB, UPLOADS } = getSeenBindings();
-  if (!DB || !UPLOADS) return { conversationId: crypto.randomUUID(), durable: false };
+  if (!DB || !UPLOADS) {
+    const conversationId = crypto.randomUUID();
+    const sessions = localConversations.get(sessionId) ?? new Set<string>();
+    sessions.add(conversationId);
+    localConversations.set(sessionId, sessions);
+    void rawText;
+    void parsed;
+    return { conversationId, durable: false };
+  }
   const conversationId = crypto.randomUUID();
   const objectKey = conversationObjectKey(sessionId, conversationId);
   const createdAt = isoNow();
@@ -62,7 +71,12 @@ export async function storeAnalysis(sessionId: string, conversationId: string, m
 
 export async function deleteConversation(sessionId: string, conversationId: string): Promise<boolean> {
   const { DB, UPLOADS } = getSeenBindings();
-  if (!DB) return false;
+  if (!DB) {
+    const sessions = localConversations.get(sessionId);
+    if (!sessions?.has(conversationId)) return false;
+    sessions.delete(conversationId);
+    return true;
+  }
   const row = await DB.prepare("SELECT id, source_object_key FROM conversations WHERE id = ? AND session_id = ? AND deleted_at IS NULL")
     .bind(conversationId, sessionId).first<{ id: string; source_object_key: string }>();
   if (!row) return false;

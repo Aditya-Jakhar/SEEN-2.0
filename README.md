@@ -4,9 +4,9 @@ SEEN is a conversation-intelligence product for exported WhatsApp text chats. It
 
 ## Development status
 
-Phase 6 is in progress. The current build includes the secure app shell, real WhatsApp `.txt` parsing, deterministic analytics, guarded ingestion, a server-only Gemini REST provider, structured output validation, People and Group profiles, Chat Wrapped metrics, Lore seeds, grounded Ask AI, Fictional Universe generation, request hardening, and Cloudflare Workers deployment documentation. Persistent storage, authentication, and image generation are not yet implemented.
+The local-first build includes the secure app shell, real WhatsApp `.txt` parsing, deterministic analytics, guarded ingestion, a server-only Gemini REST provider, structured output validation, People and Group profiles, Chat Wrapped metrics, Lore seeds, grounded Ask AI, Fictional Universe generation, request hardening, local session storage, deletion controls, and Cloudflare Workers deployment documentation.
 
-Cloudflare Workers configuration has been initialized with `vinext`. Use `npm run build:vinext` to verify the Workers build locally. Production deployment remains blocked until authentication, private storage, deletion controls, and Cloudflare secrets are configured.
+Cloudflare Workers configuration has been initialized with `vinext`, but deployment is intentionally on hold. Local development is the current target. Use `npm run dev` and open `http://localhost:3000`.
 
 ## Stack
 
@@ -37,7 +37,7 @@ Copy `.env.example` to `.env.local` only when local server-side configuration is
 
 ## Privacy
 
-Uploaded conversations can contain private information about multiple people. SEEN will require permission confirmation, ownership checks, bounded uploads, safe deletion, minimal retention, and server-only AI credentials before ingestion is enabled.
+Uploaded conversations can contain private information about multiple people. SEEN requires permission confirmation, bounded uploads, session ownership checks, safe deletion, minimal retention, and server-only AI credentials. In local mode, processed data is held in server memory and is cleared when the local server restarts.
 
 ## License
 
