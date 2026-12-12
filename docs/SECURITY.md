@@ -13,6 +13,10 @@ SEEN processes private conversations involving people who may not be the uploade
 - AI hallucination: structured schemas, evidence IDs, deterministic analytics, QA validation, and visible uncertainty.
 - Abuse of sharing: opt-in, revocable, expiring links with redacted/sanitized content.
 
+## Pre-production gate
+
+The current build must not process real private conversations in a public deployment until authentication, per-user ownership checks, durable deletion, and private storage are implemented. The current process-local rate limiter is defense in depth, not a replacement for Cloudflare edge controls or durable quotas.
+
 ## Required security tests
 
 Parser fuzz/edge tests, authorization tests, upload limit tests, prompt-injection fixtures, schema/evidence validation tests, secret scanning, dependency auditing, rate-limit tests, and production build/deployment checks will be added in the relevant phases.

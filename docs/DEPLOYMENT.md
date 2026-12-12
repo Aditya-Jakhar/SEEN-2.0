@@ -1,0 +1,46 @@
+# SEEN Cloudflare Deployment
+
+## Target
+
+SEEN is a full-stack Next.js application with server-side route handlers, so the target is **Cloudflare Workers**, not a static Pages export. Cloudflare currently recommends Workers and `vinext` for new full-stack Next.js applications. A local compatibility check completed with 94% compatibility and no blocking issues.
+
+## Current status
+
+Deployment is **not verified**. A Cloudflare account, project ownership, and deployment authentication are required before a real deployment can be claimed.
+
+## Before deployment
+
+1. Install/authenticate Cloudflare Wrangler or the current Cloudflare `vinext` tooling according to the official Workers Next.js guide.
+2. Run the compatibility check from the repository:
+
+   ```powershell
+   npx vinext check
+   ```
+
+3. Configure `GEMINI_API_KEY` as a server-side Cloudflare secret. Never add it to `NEXT_PUBLIC_*`, source code, GitHub, or chat.
+4. Configure `GEMINI_MODEL=gemini-3.5-flash-lite` as a non-secret deployment variable.
+5. Configure production quotas and review Cloudflare dashboard rate-limiting/WAF settings.
+
+## Recommended deployment sequence
+
+Cloudflare’s current guide recommends initializing the existing Next.js project with `vinext`, reviewing the compatibility report, running a dry run, and only then deploying. The exact command may change with the installed `vinext` release, so use the generated commands rather than an undocumented hardcoded command.
+
+Do not run a production deployment until authentication, ownership controls, private storage, deletion, and secret configuration are complete.
+
+## Data services still required
+
+- D1 for user/chat metadata and durable analysis cache.
+- R2 for private upload artifacts with lifecycle deletion.
+- Queues for long-running analysis jobs.
+- An authentication/ownership solution before private chat data is stored.
+
+## Production checklist
+
+- [ ] Cloudflare Workers project created and verified.
+- [ ] Gemini secret configured server-side.
+- [ ] D1/R2/Queues bindings configured.
+- [ ] Authentication and per-user authorization verified.
+- [ ] Upload deletion verified.
+- [ ] Rate limits and quotas configured.
+- [ ] Production build and smoke tests passed.
+- [ ] No `.env`, chat exports, or private artifacts in Git history.

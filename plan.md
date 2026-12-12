@@ -2,7 +2,7 @@
 
 SEEN means **Summarising Everything Everyone Neglected**. It turns exported WhatsApp text conversations into evidence-backed, English-only conversation intelligence and entertaining fictional-universe reports.
 
-## Current phase: Phase 5 — Fictional Universe and visual system
+## Current phase: Phase 6 — Hardening, UX, and deployment
 
 ### Phase 0 objectives (completed)
 
@@ -53,6 +53,13 @@ SEEN means **Summarising Everything Everyone Neglected**. It turns exported What
 - Added structured cast assignments, group identity, storyline, episodes, finale, post-credit scene, and compatibility combinations.
 - Added exact participant coverage validation so fictional casts cannot silently omit or duplicate participants.
 - Added Fictional Universe UI and server endpoint with explicit separation between creative fiction and real chat evidence.
+
+### Phase 6 progress
+
+- Added process-local API rate limiting with stricter limits for AI-heavy endpoints.
+- Added request-size rejection before multipart parsing, request IDs, no-store API responses, and additional security headers.
+- Ran `vinext check`: 94% compatibility, no blocking issues.
+- Added Cloudflare Workers deployment documentation and an explicit unverified checklist.
 
 ### Repository findings
 

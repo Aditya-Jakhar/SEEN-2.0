@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "cf:check": "npx vinext check",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
