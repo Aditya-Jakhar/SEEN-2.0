@@ -1,4 +1,5 @@
 import { conversationIntelligenceSchema, geminiJsonSchema, type ConversationIntelligence } from "./schemas";
+import type { z } from "zod";
 import { AIProviderError } from "./errors";
 
 const API_ROOT = "https://generativelanguage.googleapis.com/v1beta/models";
@@ -16,9 +17,9 @@ function getApiKey() {
   return value;
 }
 
-export interface StructuredGenerationResult { output: ConversationIntelligence; usage: { promptTokens?: number; outputTokens?: number; totalTokens?: number }; model: string; }
+export interface StructuredGenerationResult<T> { output: T; usage: { promptTokens?: number; outputTokens?: number; totalTokens?: number }; model: string; }
 
-export async function generateConversationIntelligence(prompt: string): Promise<StructuredGenerationResult> {
+export async function generateStructured<T>(prompt: string, jsonSchema: object, schema: z.ZodType<T>): Promise<StructuredGenerationResult<T>> {
   const apiKey = getApiKey();
   const model = process.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL;
   let lastError: AIProviderError | undefined;
@@ -29,7 +30,7 @@ export async function generateConversationIntelligence(prompt: string): Promise<
       const response = await fetch(`${API_ROOT}/${encodeURIComponent(model)}:generateContent`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", responseJsonSchema: geminiJsonSchema, temperature: 0.2 } }),
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", responseJsonSchema: jsonSchema, temperature: 0.2 } }),
         signal: controller.signal,
       });
       if (!response.ok) {
@@ -44,7 +45,7 @@ export async function generateConversationIntelligence(prompt: string): Promise<
       if (!text) throw new AIProviderError("INVALID_OUTPUT", "Gemini returned no structured content.");
       let parsed: unknown;
       try { parsed = JSON.parse(text); } catch { throw new AIProviderError("INVALID_OUTPUT", "Gemini returned invalid JSON."); }
-      const output = conversationIntelligenceSchema.safeParse(parsed);
+      const output = schema.safeParse(parsed);
       if (!output.success) throw new AIProviderError("INVALID_OUTPUT", "Gemini returned JSON that did not match the SEEN schema.");
       return { output: output.data, usage: { promptTokens: data.usageMetadata?.promptTokenCount, outputTokens: data.usageMetadata?.candidatesTokenCount, totalTokens: data.usageMetadata?.totalTokenCount }, model };
     } catch (error) {
@@ -55,3 +56,5 @@ export async function generateConversationIntelligence(prompt: string): Promise<
   }
   throw lastError ?? new AIProviderError("UPSTREAM", "Gemini request failed.");
 }
+
+export function generateConversationIntelligence(prompt: string): Promise<StructuredGenerationResult<ConversationIntelligence>> { return generateStructured(prompt, geminiJsonSchema, conversationIntelligenceSchema); }

@@ -3,7 +3,8 @@
 import { ChangeEvent, useState } from "react";
 import { appConfig } from "@/lib/config";
 
-type Report = { conversation: { type: string; participants: { displayName: string; messageCount: number }[] }; analytics: { totalMessages: number; participantMessageCounts: Record<string, number>; attachmentCount: number; deletedMessageCount: number; emojiCounts: Record<string, number> }; analysis: { intelligence: { topics: string[]; recurringJokes: string[]; references: string[]; observations: { title: string; detail: string; supportingMessageIds: string[] }[] } } };
+type Report = { conversation: { type: string; participants: { id: string; displayName: string; messageCount: number }[] }; analytics: { totalMessages: number; participantMessageCounts: Record<string, number>; attachmentCount: number; deletedMessageCount: number; emojiCounts: Record<string, number> }; analysis: { intelligence: { topics: string[]; recurringJokes: string[]; references: string[]; observations: { title: string; detail: string; supportingMessageIds: string[] }[] } } };
+type ProfileResult = { participant?: string; profile: { archetypeTitle: string; narrative: string; communicationFingerprint?: string; humourProfile?: string; humourStyle?: string; signatureSentence?: string; signatureTraits?: { title: string; detail: string; supportingMessageIds: string[] }[]; recurringPatterns?: { title: string; detail: string; supportingMessageIds: string[] }[]; awards?: { title: string; recipient: string; explanation: string; supportingMessageIds: string[] }[] }; model: string };
 
 export default function Home() {
   const [file, setFile] = useState<File | null>(null);
@@ -11,6 +12,8 @@ export default function Home() {
   const [permissionConfirmed, setPermissionConfirmed] = useState(false);
   const [processing, setProcessing] = useState(false);
   const [report, setReport] = useState<Report | null>(null);
+  const [profile, setProfile] = useState<ProfileResult | null>(null);
+  const [profileLoading, setProfileLoading] = useState(false);
   const [message, setMessage] = useState("Your conversation stays private until you choose to process it.");
 
   function onFileChange(event: ChangeEvent<HTMLInputElement>) {
@@ -41,6 +44,23 @@ export default function Home() {
     finally { setProcessing(false); }
   }
 
+  async function generateProfile(participantId?: string) {
+    if (!file || !permissionConfirmed) return;
+    setProfileLoading(true);
+    const form = new FormData();
+    form.set("file", file);
+    form.set("permissionConfirmed", "true");
+    if (participantId) form.set("participantId", participantId);
+    try {
+      const response = await fetch("/api/profiles", { method: "POST", body: form });
+      const body = await response.json() as ProfileResult & { error?: string };
+      if (!response.ok) { setMessage(body.error ?? "The profile could not be generated."); return; }
+      setProfile(body);
+      setMessage(`${body.participant ? `${body.participant}'s` : "Group"} profile is ready.`);
+    } catch { setMessage("The profile could not be generated safely."); }
+    finally { setProfileLoading(false); }
+  }
+
   return (
     <main className="shell">
       <header className="topbar"><div className="wordmark">SEEN</div><div className="status">Private by design · early build</div></header>
@@ -49,7 +69,7 @@ export default function Home() {
         <section className="upload-card" aria-labelledby="upload-heading"><h2 id="upload-heading">Bring a conversation</h2><p>Start with a WhatsApp text export. Media analysis comes later. Your export is parsed on the server and only a summary is returned.</p><input className="file-input" type="file" accept=".txt,text/plain" onChange={onFileChange} aria-label="Choose WhatsApp text export" />{fileName && <div className="notice" aria-live="polite">Selected: {fileName}</div>}<label className="notice"><input type="checkbox" checked={permissionConfirmed} onChange={(event) => setPermissionConfirmed(event.target.checked)} /> I have permission to process this conversation.</label><button className="primary" type="button" disabled={!fileName || !permissionConfirmed || processing} onClick={prepareChat}>{processing ? "Processing…" : "Prepare my chat"}</button><div className="notice" aria-live="polite">{message}</div></section>
       </section>
       <section className="principles"><div><h3>Evidence first</h3><p>Measured statistics and message references will stay distinct from creative interpretation.</p></div><div><h3>Private by default</h3><p>Server-side secrets, ownership checks, deletion controls, and bounded uploads are part of the foundation.</p></div><div><h3>English output</h3><p>Multilingual conversations are welcome; reports and interface copy will be written in clear English.</p></div></section>
-      {report && <section className="report" aria-labelledby="report-heading"><div className="eyebrow">Conversation report</div><h2 id="report-heading">What your chat keeps revealing</h2><div className="report-grid"><article><span className="metric">{report.analytics.totalMessages}</span><span className="metric-label">messages measured</span></article><article><span className="metric">{report.conversation.participants.length}</span><span className="metric-label">participants detected</span></article><article><span className="metric">{Object.keys(report.analytics.emojiCounts).length}</span><span className="metric-label">emoji signatures</span></article></div><div className="report-columns"><article><h3>Chat Wrapped</h3><p>Conversation type: {report.conversation.type}. Attachments: {report.analytics.attachmentCount}. Deleted messages: {report.analytics.deletedMessageCount}.</p><ul>{report.conversation.participants.map((participant) => <li key={participant.displayName}>{participant.displayName}: {participant.messageCount} messages</li>)}</ul></article><article><h3>Group intelligence</h3><ul>{report.analysis.intelligence.topics.slice(0, 6).map((topic) => <li key={topic}>{topic}</li>)}</ul>{report.analysis.intelligence.observations.slice(0, 3).map((observation) => <div className="observation" key={observation.title}><strong>{observation.title}</strong><p>{observation.detail}</p><small>Evidence: {observation.supportingMessageIds.length} message reference(s)</small></div>)}</article><article><h3>Lore seeds</h3><p>These recurring references and jokes are the starting points for the Lore archive.</p><ul>{[...report.analysis.intelligence.recurringJokes, ...report.analysis.intelligence.references].slice(0, 8).map((item) => <li key={item}>{item}</li>)}</ul></article></div></section>}
+      {report && <section className="report" aria-labelledby="report-heading"><div className="eyebrow">Conversation report</div><h2 id="report-heading">What your chat keeps revealing</h2><div className="report-grid"><article><span className="metric">{report.analytics.totalMessages}</span><span className="metric-label">messages measured</span></article><article><span className="metric">{report.conversation.participants.length}</span><span className="metric-label">participants detected</span></article><article><span className="metric">{Object.keys(report.analytics.emojiCounts).length}</span><span className="metric-label">emoji signatures</span></article></div><div className="report-columns"><article><h3>Chat Wrapped</h3><p>Conversation type: {report.conversation.type}. Attachments: {report.analytics.attachmentCount}. Deleted messages: {report.analytics.deletedMessageCount}.</p><ul>{report.conversation.participants.map((participant) => <li key={participant.displayName}>{participant.displayName}: {participant.messageCount} messages</li>)}</ul><button className="secondary" type="button" disabled={profileLoading} onClick={() => generateProfile()}>{profileLoading ? "Generating…" : "Generate group profile"}</button></article><article><h3>Group intelligence</h3><ul>{report.analysis.intelligence.topics.slice(0, 6).map((topic) => <li key={topic}>{topic}</li>)}</ul>{report.analysis.intelligence.observations.slice(0, 3).map((observation) => <div className="observation" key={observation.title}><strong>{observation.title}</strong><p>{observation.detail}</p><small>Evidence: {observation.supportingMessageIds.length} message reference(s)</small></div>)}</article><article><h3>Lore seeds</h3><p>These recurring references and jokes are the starting points for the Lore archive.</p><ul>{[...report.analysis.intelligence.recurringJokes, ...report.analysis.intelligence.references].slice(0, 8).map((item) => <li key={item}>{item}</li>)}</ul></article></div><div className="people-list"><h3>People</h3>{report.conversation.participants.map((participant) => <button className="secondary" type="button" disabled={profileLoading} key={participant.id} onClick={() => generateProfile(participant.id)}>{profileLoading ? "Generating…" : `Generate ${participant.displayName}'s profile`}</button>)}</div>{profile && <article className="profile-card"><div className="eyebrow">{profile.participant ? `${profile.participant}'s profile` : "Group profile"}</div><h3>{profile.profile.archetypeTitle}</h3><p>{profile.profile.narrative}</p>{profile.profile.communicationFingerprint && <p><strong>Communication fingerprint:</strong> {profile.profile.communicationFingerprint}</p>}{profile.profile.humourProfile && <p><strong>Humour profile:</strong> {profile.profile.humourProfile}</p>}{profile.profile.humourStyle && <p><strong>Group humour:</strong> {profile.profile.humourStyle}</p>}{profile.profile.signatureSentence && <p><strong>Signature sentence:</strong> {profile.profile.signatureSentence}</p>}{profile.profile.signatureTraits?.map((trait) => <div className="observation" key={trait.title}><strong>{trait.title}</strong><p>{trait.detail}</p><small>Evidence: {trait.supportingMessageIds.length} message reference(s)</small></div>)}{profile.profile.recurringPatterns?.map((pattern) => <div className="observation" key={pattern.title}><strong>{pattern.title}</strong><p>{pattern.detail}</p><small>Evidence: {pattern.supportingMessageIds.length} message reference(s)</small></div>)}{profile.profile.awards?.map((award) => <div className="observation" key={award.title}><strong>{award.title}: {award.recipient}</strong><p>{award.explanation}</p><small>Evidence: {award.supportingMessageIds.length} message reference(s)</small></div>)}</article>}</section>}
     </main>
   );
 }
