@@ -21,4 +21,4 @@ Raw message text must not appear in logs, analytics events, error responses, sha
 
 ## Current status
 
-The schema and storage-key boundaries are prepared. Live D1/R2 bindings, authenticated ownership, and deletion endpoints are not yet configured or verified.
+The schema and storage-key boundaries are prepared. The Cloudflare D1 database exists and the initial migration is applied. Live D1/R2 bindings, authenticated ownership, and deletion endpoints are not yet configured or verified. R2 enablement is the current Cloudflare-side prerequisite.

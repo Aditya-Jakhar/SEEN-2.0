@@ -6,7 +6,7 @@ SEEN is a full-stack Next.js application with server-side route handlers, so the
 
 ## Current status
 
-The Cloudflare Workers configuration has been initialized locally, `npm run build:vinext` succeeds, Cloudflare OAuth authentication is verified, and `npx vinext-cloudflare deploy --dry-run` completed successfully. Production deployment is still **not verified**.
+The Cloudflare Workers configuration has been initialized locally, `npm run build:vinext` succeeds, Cloudflare OAuth authentication is verified, and `npx vinext-cloudflare deploy --dry-run` completed successfully. The `seen-db` D1 database exists and migration `0001_initial.sql` has been applied. Production deployment is still **not verified**.
 
 ## Before deployment
 
@@ -41,8 +41,8 @@ Do not run a production deployment until authentication, ownership controls, pri
 
 ## Data services still required
 
-- D1 for user/chat metadata and durable analysis cache.
-- R2 for private upload artifacts with lifecycle deletion.
+- [x] D1 for user/chat metadata and durable analysis cache; the initial schema is applied.
+- [ ] R2 for private upload artifacts with lifecycle deletion; R2 must first be enabled in the Cloudflare dashboard.
 - Queues for long-running analysis jobs.
 - An authentication/ownership solution before private chat data is stored.
 
@@ -53,7 +53,7 @@ Do not run a production deployment until authentication, ownership controls, pri
 - [x] Cloudflare Workers dry run completed without deployment.
 - [ ] Gemini secret configured server-side.
 - [ ] Session secret configured server-side.
-- [ ] D1/R2/Queues bindings configured.
+- [ ] D1/R2/Queues bindings configured in the Worker.
 - [ ] Authentication and per-user authorization verified.
 - [ ] Upload deletion verified.
 - [ ] Rate limits and quotas configured.
