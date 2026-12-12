@@ -6,11 +6,12 @@ SEEN is a full-stack Next.js application with server-side route handlers, so the
 
 ## Current status
 
-Deployment is **not verified**. A Cloudflare account, project ownership, and deployment authentication are required before a real deployment can be claimed.
+The Cloudflare Workers configuration has been initialized locally and `npm run build:vinext` succeeds. Deployment is still **not verified**. A Cloudflare account, project ownership, deployment authentication, and a compatible Node version are required before a real deployment can be claimed.
 
 ## Before deployment
 
 1. Install/authenticate Cloudflare Wrangler or the current Cloudflare `vinext` tooling according to the official Workers Next.js guide.
+   The currently installed `cf` CLI declares Node.js `24.22+` support; upgrade Node before running its deployment command if your local version is older.
 2. Run the compatibility check from the repository:
 
    ```powershell
@@ -20,6 +21,16 @@ Deployment is **not verified**. A Cloudflare account, project ownership, and dep
 3. Configure `GEMINI_API_KEY` as a server-side Cloudflare secret. Never add it to `NEXT_PUBLIC_*`, source code, GitHub, or chat.
 4. Configure `GEMINI_MODEL=gemini-3.5-flash-lite` as a non-secret deployment variable.
 5. Configure production quotas and review Cloudflare dashboard rate-limiting/WAF settings.
+
+## Local commands
+
+```powershell
+npm run cf:check
+npm run build:vinext
+npm run start:vinext
+```
+
+The first two commands are verified locally. `start:vinext` is a local preview command and does not deploy anything.
 
 ## Recommended deployment sequence
 

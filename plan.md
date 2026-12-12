@@ -60,6 +60,9 @@ SEEN means **Summarising Everything Everyone Neglected**. It turns exported What
 - Added request-size rejection before multipart parsing, request IDs, no-store API responses, and additional security headers.
 - Ran `vinext check`: 94% compatibility, no blocking issues.
 - Added Cloudflare Workers deployment documentation and an explicit unverified checklist.
+- Completed `vinext init` for Cloudflare Workers with caching disabled, image optimization disabled, and dynamic routes retained.
+- Verified `npm run build:vinext` and restored the dependency audit to zero vulnerabilities with patched dependency overrides.
+- Added GitHub Actions CI for typecheck, lint, tests, production build, and audit.
 
 ### Repository findings
 
