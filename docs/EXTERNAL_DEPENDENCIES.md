@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | Node.js and package manager | Frontend/build tooling | AGENT/USER | 1 | NOT STARTED | Version command and production build |
 | Python and package manager | Parser/analytics/API modules if retained | AGENT/USER | 1–3 | NOT STARTED | Version command and test suite |
-| Cloudflare account | Workers, D1, R2, Queues, edge protection | USER | 6 | AWAITING USER | Authenticated deployment dry run |
+| Cloudflare account | Workers, D1, R2, Queues, edge protection | USER | 6 | DRY RUN VERIFIED | OAuth authentication and Workers dry run verified |
 | Gemini API key | Real AI analysis | USER | 3 | VERIFIED LOCALLY | Server-side structured-output request succeeded without revealing the key |
 | GitHub repository | Public source hosting and CI | USER | 1/6 | NOT STARTED | Remote/CI configuration inspection |
 

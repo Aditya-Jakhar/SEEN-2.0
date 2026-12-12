@@ -6,7 +6,7 @@ SEEN is a full-stack Next.js application with server-side route handlers, so the
 
 ## Current status
 
-The Cloudflare Workers configuration has been initialized locally and `npm run build:vinext` succeeds. Deployment is still **not verified**. A Cloudflare account, project ownership, deployment authentication, and a compatible Node version are required before a real deployment can be claimed.
+The Cloudflare Workers configuration has been initialized locally, `npm run build:vinext` succeeds, Cloudflare OAuth authentication is verified, and `npx vinext-cloudflare deploy --dry-run` completed successfully. Production deployment is still **not verified**.
 
 ## Before deployment
 
@@ -48,6 +48,8 @@ Do not run a production deployment until authentication, ownership controls, pri
 ## Production checklist
 
 - [ ] Cloudflare Workers project created and verified.
+- [x] Cloudflare CLI authentication verified.
+- [x] Cloudflare Workers dry run completed without deployment.
 - [ ] Gemini secret configured server-side.
 - [ ] D1/R2/Queues bindings configured.
 - [ ] Authentication and per-user authorization verified.

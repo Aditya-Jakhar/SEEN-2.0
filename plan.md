@@ -63,6 +63,7 @@ SEEN means **Summarising Everything Everyone Neglected**. It turns exported What
 - Completed `vinext init` for Cloudflare Workers with caching disabled, image optimization disabled, and dynamic routes retained.
 - Verified `npm run build:vinext` and restored the dependency audit to zero vulnerabilities with patched dependency overrides.
 - Added GitHub Actions CI for typecheck, lint, tests, production build, and audit.
+- Verified Cloudflare OAuth authentication and completed a Workers dry run without deploying.
 
 ### Repository findings
 
