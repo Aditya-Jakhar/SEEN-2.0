@@ -5,6 +5,7 @@ import { AIProviderError } from "@/lib/ai/errors";
 import { securityHeaders } from "@/lib/security";
 import { calculateAnalytics } from "@/lib/whatsapp/analytics";
 import { parseWhatsAppExport } from "@/lib/whatsapp/parser";
+import { buildLore } from "@/lib/whatsapp/lore";
 
 export const runtime = "nodejs";
 
@@ -20,7 +21,8 @@ export async function POST(request: Request) {
     const parsed = parseWhatsAppExport(await file.text());
     if (parsed.messages.length === 0) return response({ error: "No WhatsApp messages were recognised." }, 422);
     const analysis = await analyzeConversation(parsed);
-    return response({ conversation: { type: parsed.conversationType, participants: parsed.participants, warnings: parsed.warnings }, analytics: calculateAnalytics(parsed), analysis });
+    const analytics = calculateAnalytics(parsed);
+    return response({ conversation: { type: parsed.conversationType, participants: parsed.participants, warnings: parsed.warnings }, analytics, analysis, lore: buildLore(parsed, analytics, analysis.intelligence) });
   } catch (error) {
     if (error instanceof AIProviderError) return response({ error: error.message, code: error.code }, error.code === "MISSING_CONFIGURATION" ? 503 : 502);
     return response({ error: "The conversation could not be analysed safely." }, 400);

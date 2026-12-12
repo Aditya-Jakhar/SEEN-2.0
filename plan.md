@@ -43,6 +43,9 @@ SEEN means **Summarising Everything Everyone Neglected**. It turns exported What
 - Updated the verified default model to `gemini-3.5-flash-lite`; the configured key also verified successfully with `gemini-3.1-flash-lite` and its preview alias.
 - Added a real report surface for measured Chat Wrapped metrics, group conversation intelligence, evidence-backed observations, and Lore seeds.
 - The report surface is driven by the parsed upload and validated Gemini response; it does not use static demo data.
+- Added deterministic Lore seed generation from validated intelligence and measured analytics.
+- Added grounded Ask AI with keyword retrieval, bounded context, validated citations, and explicit uncertainty.
+- Added Ask AI UI and profile/report controls; all visible actions call real endpoints.
 
 ### Repository findings
 
