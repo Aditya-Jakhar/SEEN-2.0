@@ -1,0 +1,32 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies and build output
+node_modules/
+.next/
+dist/
+build/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local/private conversation data
+uploads/
+data/
+*.txt
+*.zip
+*.jsonl
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.tsbuildinfo
+coverage/
+.DS_Store
+Thumbs.db
