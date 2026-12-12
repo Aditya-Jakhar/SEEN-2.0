@@ -46,7 +46,7 @@ export async function generateStructured<T>(prompt: string, jsonSchema: object, 
       let parsed: unknown;
       try { parsed = JSON.parse(text); } catch { throw new AIProviderError("INVALID_OUTPUT", "Gemini returned invalid JSON."); }
       const output = schema.safeParse(parsed);
-      if (!output.success) throw new AIProviderError("INVALID_OUTPUT", "Gemini returned JSON that did not match the SEEN schema.");
+      if (!output.success) throw new AIProviderError("INVALID_OUTPUT", `Gemini returned JSON that did not match the SEEN schema at ${output.error.issues.map((issue) => issue.path.join(".") || "root").slice(0, 5).join(", ")}.`);
       return { output: output.data, usage: { promptTokens: data.usageMetadata?.promptTokenCount, outputTokens: data.usageMetadata?.candidatesTokenCount, totalTokens: data.usageMetadata?.totalTokenCount }, model };
     } catch (error) {
       if (error instanceof AIProviderError) { lastError = error; if (error.retryable && attempt < MAX_RETRIES) { await wait(500 * (attempt + 1)); continue; } throw error; }

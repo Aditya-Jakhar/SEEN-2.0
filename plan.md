@@ -2,7 +2,7 @@
 
 SEEN means **Summarising Everything Everyone Neglected**. It turns exported WhatsApp text conversations into evidence-backed, English-only conversation intelligence and entertaining fictional-universe reports.
 
-## Current phase: Phase 4 — People, Group, Wrapped, Lore, and Ask AI
+## Current phase: Phase 5 — Fictional Universe and visual system
 
 ### Phase 0 objectives (completed)
 
@@ -46,6 +46,13 @@ SEEN means **Summarising Everything Everyone Neglected**. It turns exported What
 - Added deterministic Lore seed generation from validated intelligence and measured analytics.
 - Added grounded Ask AI with keyword retrieval, bounded context, validated citations, and explicit uncertainty.
 - Added Ask AI UI and profile/report controls; all visible actions call real endpoints.
+
+### Phase 5 progress
+
+- Added universe and tone selection for anime, superhero, sitcom, fantasy kingdom, horror movie, school drama, and custom adaptations.
+- Added structured cast assignments, group identity, storyline, episodes, finale, post-credit scene, and compatibility combinations.
+- Added exact participant coverage validation so fictional casts cannot silently omit or duplicate participants.
+- Added Fictional Universe UI and server endpoint with explicit separation between creative fiction and real chat evidence.
 
 ### Repository findings
 
