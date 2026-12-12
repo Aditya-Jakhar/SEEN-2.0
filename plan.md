@@ -65,6 +65,7 @@ SEEN means **Summarising Everything Everyone Neglected**. It turns exported What
 - Added GitHub Actions CI for typecheck, lint, tests, production build, and audit.
 - Verified Cloudflare OAuth authentication and completed a Workers dry run without deploying.
 - Added signed guest-session cookies, production `SESSION_SECRET` validation, and same-origin POST enforcement as the first ownership/security boundary.
+- Added a D1 schema, R2 object-key boundary, and documented data lifecycle; live bindings remain intentionally unconfigured until the Cloudflare resources are created and verified.
 
 ### Repository findings
 
