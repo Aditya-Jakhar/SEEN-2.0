@@ -2,7 +2,7 @@ import { conversationIntelligenceSchema, geminiJsonSchema, type ConversationInte
 import { AIProviderError } from "./errors";
 
 const API_ROOT = "https://generativelanguage.googleapis.com/v1beta/models";
-const DEFAULT_MODEL = "gemini-flash-latest";
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const REQUEST_TIMEOUT_MS = 45_000;
 const MAX_RETRIES = 2;
 

@@ -2,7 +2,7 @@
 
 SEEN means **Summarising Everything Everyone Neglected**. It turns exported WhatsApp text conversations into evidence-backed, English-only conversation intelligence and entertaining fictional-universe reports.
 
-## Current phase: Phase 3 — Gemini provider and analysis pipeline
+## Current phase: Phase 4 — People, Group, Wrapped, Lore, and Ask AI
 
 ### Phase 0 objectives (completed)
 
@@ -37,6 +37,12 @@ SEEN means **Summarising Everything Everyone Neglected**. It turns exported What
 - Added bounded chunking with context overlap, retry/backoff, timeout handling, rate-limit/upstream error classification, and usage tracking.
 - Added guarded `/api/analyze` endpoint; it returns explicit configuration/upstream/schema errors and never fabricates results.
 - Added short-lived process-local analysis caching keyed by prompt version, model, and message content; durable user-scoped caching remains a later D1 task.
+
+### Phase 4 progress
+
+- Updated the verified default model to `gemini-3.5-flash-lite`; the configured key also verified successfully with `gemini-3.1-flash-lite` and its preview alias.
+- Added a real report surface for measured Chat Wrapped metrics, group conversation intelligence, evidence-backed observations, and Lore seeds.
+- The report surface is driven by the parsed upload and validated Gemini response; it does not use static demo data.
 
 ### Repository findings
 

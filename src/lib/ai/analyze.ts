@@ -10,13 +10,13 @@ export interface AnalysisResult { promptVersion: string; model: string; chunksPr
 
 export async function analyzeConversation(parsed: ParsedConversation): Promise<AnalysisResult> {
   const messages = parsed.messages.filter((message) => !message.isSystem);
-  const cacheKey = analysisCacheKey(JSON.stringify({ promptVersion: PROMPT_VERSION, model: process.env.GEMINI_MODEL?.trim() || "gemini-flash-latest", messages }));
+  const cacheKey = analysisCacheKey(JSON.stringify({ promptVersion: PROMPT_VERSION, model: process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite", messages }));
   const cached = getCachedAnalysis(cacheKey);
   if (cached) return cached;
   const chunks = chunkMessages(messages);
   const merged: ConversationIntelligence = { topics: [], notableIncidents: [], recurringJokes: [], references: [], uncertainties: [], observations: [] };
   const usage = { promptTokens: 0, outputTokens: 0, totalTokens: 0 };
-  let model = process.env.GEMINI_MODEL?.trim() || "gemini-flash-latest";
+  let model = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
   for (const chunk of chunks) {
     const result = await generateConversationIntelligence(buildConversationIntelligencePrompt(chunk));
     model = result.model;
