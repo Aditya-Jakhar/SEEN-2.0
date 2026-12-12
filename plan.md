@@ -64,6 +64,7 @@ SEEN means **Summarising Everything Everyone Neglected**. It turns exported What
 - Verified `npm run build:vinext` and restored the dependency audit to zero vulnerabilities with patched dependency overrides.
 - Added GitHub Actions CI for typecheck, lint, tests, production build, and audit.
 - Verified Cloudflare OAuth authentication and completed a Workers dry run without deploying.
+- Added signed guest-session cookies, production `SESSION_SECRET` validation, and same-origin POST enforcement as the first ownership/security boundary.
 
 ### Repository findings
 

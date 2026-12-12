@@ -19,8 +19,9 @@ The Cloudflare Workers configuration has been initialized locally, `npm run buil
    ```
 
 3. Configure `GEMINI_API_KEY` as a server-side Cloudflare secret. Never add it to `NEXT_PUBLIC_*`, source code, GitHub, or chat.
-4. Configure `GEMINI_MODEL=gemini-3.5-flash-lite` as a non-secret deployment variable.
-5. Configure production quotas and review Cloudflare dashboard rate-limiting/WAF settings.
+4. Configure `SESSION_SECRET` as a separate server-side secret containing a long random value. Never reuse the Gemini key.
+5. Configure `GEMINI_MODEL=gemini-3.5-flash-lite` as a non-secret deployment variable.
+6. Configure production quotas and review Cloudflare dashboard rate-limiting/WAF settings.
 
 ## Local commands
 
@@ -51,6 +52,7 @@ Do not run a production deployment until authentication, ownership controls, pri
 - [x] Cloudflare CLI authentication verified.
 - [x] Cloudflare Workers dry run completed without deployment.
 - [ ] Gemini secret configured server-side.
+- [ ] Session secret configured server-side.
 - [ ] D1/R2/Queues bindings configured.
 - [ ] Authentication and per-user authorization verified.
 - [ ] Upload deletion verified.
