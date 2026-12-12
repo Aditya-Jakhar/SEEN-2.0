@@ -2,7 +2,7 @@
 
 SEEN means **Summarising Everything Everyone Neglected**. It turns exported WhatsApp text conversations into evidence-backed, English-only conversation intelligence and entertaining fictional-universe reports.
 
-## Current phase: Phase 1 — Secure foundation
+## Current phase: Phase 2 — WhatsApp ingestion and deterministic analytics
 
 ### Phase 0 objectives (completed)
 
@@ -20,6 +20,14 @@ SEEN means **Summarising Everything Everyone Neglected**. It turns exported What
 - Upload UI validation enforces `.txt` and 25 MB client-side limits; server ingestion is intentionally deferred.
 - Environment example, README, MIT license, and automated checks created.
 - Dependency audit is clean after upgrading to Next.js 16.5.1.
+
+### Phase 2 progress
+
+- Robust parser supports common bracketed/unbracketed WhatsApp date formats, multiline messages, attachments, deleted-message notices, and system events.
+- Stable participant and message IDs are generated from normalized source data.
+- Deterministic analytics calculate participant counts, calendar activity, hours, emojis, attachments, and deleted messages.
+- Guarded `/api/ingest` requires permission confirmation, validates `.txt` input and size, and returns summaries without returning raw messages.
+- Parser and analytics tests cover valid, multiline, system-event, deterministic-ID, emoji, attachment, and malformed input cases.
 
 ### Repository findings
 
